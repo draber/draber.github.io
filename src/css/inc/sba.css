@@ -420,8 +420,8 @@ details {
         background: none;
         border: 0;
         color: inherit;
-        padding: 1px;
-        /* 13px icon plus 1px padding on each side: the 13px grid icon stays on whole pixels */
+        padding: 2px;
+        /* 11px icon plus 2px padding on each side: the 11px grid icon stays on whole pixels */
         width: 15px;
         aspect-ratio: 1 / 1;
         display: inline-block;
@@ -430,8 +430,8 @@ details {
         /* the size of the grid in icons.svg; display block: not on the text baseline, the button stays square */
         svg {
             display: block;
-            width: 13px;
-            height: 13px;
+            width: 11px;
+            height: 11px;
         }
     }
 }
