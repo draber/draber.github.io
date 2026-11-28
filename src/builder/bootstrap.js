@@ -13,7 +13,7 @@ const args = minimist(process.argv.slice(2));
 /**
  * Mode, one variable for all cases
  * - dev  (default): CSS, unminified JS
- * - prod (-p):      CSS, unminified and minified JS, extension zip
+ * - prod (-p):      a release: release notes required, old zips and notes removed, CSS, unminified and minified JS, extension zip
  * - watch (-w):     like dev, then rebuilds on changes
  */
 export const mode = args.w ? "watch" : args.p ? "prod" : "dev";

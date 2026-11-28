@@ -12,11 +12,12 @@ import { logger, getSetup } from "./bootstrap.js";
 export const id = "Zip";
 
 /**
- * Files of the store package, relative to build/
+ * Files of the store package, relative to build/.
+ * Both scripts go in: the manifest loads the minified one, the unminified one is there for a review by hand.
  * @param {Object} setup
  * @returns {Promise<String[]>}
  */
-const getFiles = async (setup) => {
+export const getFiles = async (setup) => {
     const icons = (await fs.readdir(`${setup.buildPath}/assets`))
         .filter((file) => /^icon\d+\.png$/.test(file))
         .map((file) => `assets/${file}`);
@@ -123,15 +124,14 @@ const createZip = (entries) => {
 
 /**
  * Packs the extension for the stores into build/build-<version>.zip.
- * Skipped with a warning as long as there are no release notes for this version.
+ * Needs the release notes of this version (checked first by the clean step as well).
  * @returns {Promise<void>} rejects when a file is missing or the zip can't be written
  */
 export async function build() {
     const setup = getSetup();
     const notes = `${setup.buildPath}/release-notes.${setup.version}.md`;
     if (!existsSync(notes)) {
-        logger.warn(`${id}: ${notes} not found, no zip for ${setup.version}`);
-        return;
+        throw new Error(`${notes} not found, no zip for ${setup.version}`);
     }
 
     const entries = [];
