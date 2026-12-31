@@ -15,7 +15,7 @@ import { prefix } from "./string.js";
  * context (the extension adds its script as a <script> element, like the bookmarklet), so they share `window`.
  * The mark stays until the page is reloaded, also when the first copy gives up because of an outage.
  *
- * Versions before 6.2.0 don't set the mark. When one of them runs already, it's removed the way all versions
+ * Versions before 7.0.0 don't set the mark. When one of them runs already, it's removed the way all versions
  * used to do it (last wins). Two complete assistants on one page must not happen: they block each other and
  * can make the page unresponsive. Kept on purpose, for cached bookmarklets, pinned or local versions.
  */
@@ -33,7 +33,7 @@ const key = () => `${settings.get("prefix")}Running`;
 const running = () => window[key()];
 
 /**
- * Remove an assistant from before 6.2.0, which doesn't set the mark: its app element gets the destroy event
+ * Remove an assistant from before 7.0.0, which doesn't set the mark: its app element gets the destroy event
  */
 const removeOlderOne = () => {
     document.querySelector(`[data-id="${prefix("app")}"]`)?.dispatchEvent(new Event(prefix("destroy")));

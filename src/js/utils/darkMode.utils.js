@@ -71,7 +71,7 @@ export const utils = (self) => ({
         // copy, so that neither the argument nor the stored settings are changed
         const scheme = { ...(requestedScheme || settings.get(`options.${self.key}`) || {}) };
         if (!requestedScheme) {
-            // the choice stored by the page wins over the one SBA kept before 6.2.0
+            // the choice stored by the page wins over the one SBA kept before 7.0.0
             const storedMode = nyt.getStoredDisplayMode();
             if (self.isValidMode(storedMode)) {
                 scheme.mode = storedMode;

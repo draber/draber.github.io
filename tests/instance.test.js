@@ -60,7 +60,7 @@ describe("one assistant per page", () => {
         );
     });
 
-    it("removes a version from before 6.2.0, which doesn't set the mark, and starts", async () => {
+    it("removes a version from before 7.0.0, which doesn't set the mark, and starts", async () => {
         // an older copy: its app element listens for the destroy event and removes itself
         const older = document.createElement("div");
         older.dataset.id = "sbaApp";
@@ -77,7 +77,7 @@ describe("one assistant per page", () => {
     });
 
     it("doesn't start either when the first copy gave up", async () => {
-        window.sbaRunning = "6.2.0";
+        window.sbaRunning = "7.0.0";
         const info = vi.spyOn(console, "info").mockImplementation(() => {});
         await runCopy();
         await tick(50);

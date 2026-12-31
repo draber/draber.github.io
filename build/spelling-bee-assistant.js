@@ -36,7 +36,7 @@
     var issues = "https://github.com/draber/draber.github.io/issues";
     var targetUrl = "https://www.nytimes.com/puzzles/spelling-bee";
 
-    var version = "6.2.0";
+    var version = "7.0.0";
 
     const storageKey$1 = `${prefix$1}-settings`;
     const schema = 1;

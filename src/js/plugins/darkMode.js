@@ -96,7 +96,7 @@ class DarkMode extends Plugin {
 
         Object.assign(this, utils(this), ui(this));
 
-        // an explicit choice, the page's or one made in SBA before 6.2.0, is kept (and handed to the page);
+        // an explicit choice, the page's or one made in SBA before 7.0.0, is kept (and handed to the page);
         // without one the system decides and nothing is stored
         const hasChoice =
             this.isValidMode(nyt.getStoredDisplayMode()) || this.isValidMode(settings.get(`options.${this.key}.mode`));
