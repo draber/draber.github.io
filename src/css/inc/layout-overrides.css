@@ -34,10 +34,13 @@
         /* More sets the whole font shorthand (family, weight, size, line-height); everything inherits from the bar */
         font: inherit;
 
-        /* !important only because More has the page's own !important background */
-        &:hover {
-            background-color: var(--sba-menu-hover-color) !important;
-            color: var(--text); /* --nyt */
+        /* !important only because More has the page's own !important background;
+           only where there is a real hover, on touch screens it sticks after a tap */
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--sba-menu-hover-color) !important;
+                color: var(--text); /* --nyt */
+            }
         }
     }
 
@@ -93,9 +96,19 @@
     }
 
     /* its entries: the same hover as the bar (the page's is a fixed light grey on the li, under the button) */
-    & .pz-dropdown__menu-item > :is(button, a):hover {
-        background-color: var(--sba-menu-hover-color);
-        color: var(--text); /* --nyt */
+    @media (hover: hover) {
+        & .pz-dropdown__menu-item > :is(button, a):hover {
+            background-color: var(--sba-menu-hover-color);
+            color: var(--text); /* --nyt */
+        }
+    }
+}
+
+/* Touch screens keep :hover after a tap, so the page's own hover on Stats and Yesterday stays on.
+   The open Assistant keeps its colour; More is pinned by the page's !important anyway. */
+@media (hover: none) {
+    :is(.pz-desktop, .pz-mobile) .pz-toolbar-right .pz-toolbar-button:hover:not(.sba-open) {
+        background-color: transparent;
     }
 }
 

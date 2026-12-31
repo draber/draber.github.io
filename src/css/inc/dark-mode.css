@@ -11,6 +11,8 @@ body[data-mode="dark"].display-settings-enabled {
     /* modals and our pop-ups on the page's background: the page's own 16 % is too light,
        tables and lighter areas inside lose their contrast */
     --bg-modal: var(--bg-page); /* --nyt */
+    /* moments (Queen Bee, Genius …) too, the page has 11 % there: two backgrounds above each other */
+    --bg-moment: var(--bg-page); /* --nyt */
     /* the page's scrim lets too much through (38 %) */
     --bg-scrim: var(--sba-modal-bg-color); /* --nyt */
     /* the page's text is nearly white (97 %), too bright on the dark background */
@@ -69,6 +71,13 @@ body[data-mode="dark"].display-settings-enabled {
         path {
             fill: var(--text); /* --nyt */
         }
+    }
+
+    /* the caret next to the stats on the Queen Bee and Genius screens: the page has a dark version,
+       but its rule never matches (it asks for a module-scoped copy of display-settings-enabled).
+       Matched by the stable part of the class name, without the hash. */
+    [class*="StatsOnCongratsMoments-module_inline_right_caret"] {
+        filter: invert(1);
     }
 
     /* the page has dark versions of its other icons, not of this one */

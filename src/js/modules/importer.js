@@ -18,7 +18,6 @@ import Community from "../plugins/community.js";
 import TodaysAnswers from "../plugins/todaysAnswers.js";
 import PangramHighlighter from "../plugins/pangramHighlighter.js";
 import Googlify from "../plugins/googlify.js";
-import Styles from "../plugins/styles.js";
 import Menu from "../plugins/menu.js";
 import Grid from "../plugins/grid.js";
 import NytShortcuts from "../plugins/nytShortcuts.js";
@@ -42,7 +41,6 @@ const getPlugins = () => {
         DarkMode,
         PangramHighlighter,
         Googlify,
-        Styles,
         Menu,
         Milestones,
         Community,

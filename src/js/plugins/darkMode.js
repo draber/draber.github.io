@@ -14,6 +14,28 @@ import { utils } from "../utils/darkMode.utils.js";
 import { ui } from "../utils/darkMode.ui.js";
 
 /**
+ * Show a color scheme on the page: the page's own mode, SBA's hue on top
+ * @param {Object} scheme {{ mode: 'light' | 'dark', hsl: { hue: number, sat: number, lig: number }}}
+ * @param {Boolean} storeMode Store the mode as an explicit choice
+ */
+const showColorScheme = (scheme, storeMode) => {
+    nyt.setDisplayMode(scheme.mode, storeMode);
+    document.body.style.setProperty("--sba-dhue", scheme.hsl.hue);
+    document.body.style.setProperty("--sba-dsat", scheme.hsl.sat + "%");
+    document.body.style.setProperty("--sba-dlig", scheme.hsl.lig + "%");
+};
+
+/**
+ * The stored color scheme, before the app starts: moments such as Queen Bee or Genius come before the game,
+ * and the page's dark mode may already be on (see the content script). Stores nothing, the plugin does that.
+ */
+export const showStoredColorScheme = () => {
+    const self = { key: "darkMode" };
+    Object.assign(self, utils(self));
+    showColorScheme(self.ensureValidColorScheme(), false);
+};
+
+/**
  * Dark Mode plugin
  *
  * @param {App} app
@@ -46,10 +68,7 @@ class DarkMode extends Plugin {
         // scheme has mode but no valid hsl
         scheme = this.ensureValidColorScheme(scheme);
 
-        nyt.setDisplayMode(scheme.mode, storeMode);
-        document.body.style.setProperty("--sba-dhue", scheme.hsl.hue);
-        document.body.style.setProperty("--sba-dsat", scheme.hsl.sat + "%");
-        document.body.style.setProperty("--sba-dlig", scheme.hsl.lig + "%");
+        showColorScheme(scheme, storeMode);
         // don't override other keys such as shortcuts
         settings.set(`options.${this.key}.hsl`, scheme.hsl);
         if (storeMode) {

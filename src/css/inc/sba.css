@@ -774,9 +774,12 @@ body[data-mode] {
 
 .pz-toolbar-button,
 [data-ui="submenu"] li {
-    &:hover {
-        background: var(--sba-menu-hover-color);
-        color: var(--text); /* --nyt */
+    /* only where there is a real hover, on touch screens it sticks after a tap */
+    @media (hover: hover) {
+        &:hover {
+            background: var(--sba-menu-hover-color);
+            color: var(--text); /* --nyt */
+        }
     }
 
     &::selection {
