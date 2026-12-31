@@ -18,7 +18,7 @@
         }
         const el = document.createElement('script');
         el.async = true;
-        el.src = chrome.runtime.getURL('spelling-bee-assistant.js');
+        el.src = chrome.runtime.getURL('spelling-bee-assistant.min.js');
         el.id = id;
         (document.body || document.documentElement).append(el);
     };
