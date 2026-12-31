@@ -433,12 +433,12 @@
             return matchesNothing;
         },
     });
-    let gameWrapper$1 = null;
+    let gameWrapper = null;
     const getGameWrapper = () => {
-        if (!gameWrapper$1 || !gameWrapper$1.isConnected) {
-            gameWrapper$1 = fn.$(sel.gameWrapper);
+        if (!gameWrapper || !gameWrapper.isConnected) {
+            gameWrapper = fn.$(sel.gameWrapper);
         }
-        return gameWrapper$1;
+        return gameWrapper;
     };
     const find = (name, container = getGameWrapper()) => {
         return container ? fn.$(sel[name], container) : null;
@@ -864,6 +864,10 @@
             }
             this.ui.dataset.ui = this.key;
             (this.target || this.app.ui)[this.addMethod](this.ui);
+            if (this.target && !this.removesWithApp) {
+                this.removesWithApp = true;
+                this.app.on(prefix("destroy"), () => this.ui.remove());
+            }
             return this;
         }
         add() {
@@ -3575,10 +3579,6 @@
             super(settings.get("label"), {
                 key: prefix("app"),
             });
-            const oldInstance = fn.$(`[data-id="${this.key}"]`);
-            if (oldInstance) {
-                oldInstance.dispatchEvent(new Event(prefix("destroy")));
-            }
             this.gameWrapper = gameWrapper;
             this.ui = this.buildUi();
             this.container = fn.div({
@@ -3613,13 +3613,37 @@
         check,
     };
 
-    diagnostics.listen();
-    const gameWrapper = nyt.getGameWrapper();
-    if (gameWrapper) {
-        new App(gameWrapper);
-    } else {
-        outageNotice.show([`${nyt.selectors.gameWrapper} not found`]);
+    const key = () => `${settings.get("prefix")}Running`;
+    const running = () => window[key()];
+    const removeOlderOne = () => {
+        document.querySelector(`[data-id="${prefix("app")}"]`)?.dispatchEvent(new Event(prefix("destroy")));
+    };
+    const claim = () => {
+        const other = running();
+        if (typeof other !== "undefined") {
+            console.info(
+                `${settings.get("label")} ${other} is already running, this copy (${settings.get("version")}) doesn't start.`,
+            );
+            return false;
+        }
+        window[key()] = settings.get("version");
+        removeOlderOne();
+        return true;
+    };
+    var instance = {
+        claim,
+        running,
+    };
+
+    if (instance.claim()) {
+        diagnostics.listen();
+        const gameWrapper = nyt.getGameWrapper();
+        if (gameWrapper) {
+            new App(gameWrapper);
+        } else {
+            outageNotice.show([`${nyt.selectors.gameWrapper} not found`]);
+        }
+        browserNotice.check();
     }
-    browserNotice.check();
 
 })();
