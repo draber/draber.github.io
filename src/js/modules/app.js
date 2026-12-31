@@ -16,6 +16,8 @@ import nyt from "../nyt/nyt.js";
 import outageNotice from "../widgets/outageNotice.js";
 import pluginRegistry from "./pluginRegistry.js";
 import shortcutRegistry from "./shortcutRegistry.js";
+import Styles from "../plugins/styles.js";
+import { showStoredColorScheme } from "../plugins/darkMode.js";
 
 /**
  * App container
@@ -321,13 +323,6 @@ class App extends Widget {
             key: prefix("app"),
         });
 
-        // Kill existing instance - this could happen on a conflict between bookmarklet and extension
-        // or while debugging
-        const oldInstance = fn.$(`[data-id="${this.key}"]`);
-        if (oldInstance) {
-            oldInstance.dispatchEvent(new Event(prefix("destroy")));
-        }
-
         // Outer container
         this.gameWrapper = gameWrapper;
 
@@ -355,6 +350,11 @@ class App extends Widget {
         // Escape closes NYT modals and moments right away, not only once the game is there:
         // the Genius screen, for instance, is shown before the game is rendered, while the app still waits
         document.addEventListener("keyup", this.onKeyUp);
+
+        // styles and colours right away, not only once the game is there:
+        // moments such as Queen Bee or Genius come first, and the page's dark mode may already be on
+        new Styles(this).add();
+        showStoredColorScheme();
 
         /**
          * Resolves once the app has started, or failed to start (see `fail()`)

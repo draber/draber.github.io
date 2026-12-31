@@ -18,6 +18,30 @@
         box-sizing: border-box;
     }
 
+    /* the page aligns its title bar at the bottom; our icons sit centered in it, in every pop-up alike
+       (the bar keeps the page's height, so titles start at the same place) */
+    .sb-modal-top {
+        align-items: center;
+    }
+
+    /* our own close icon in every pop-up, drawn on a 16px grid and shown at 16px, in the text colour;
+       beats the page's .sb-modal-close, which is made for its × character */
+    .sb-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        line-height: 1;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+    }
+
     /* reset the browser's default popover styles */
     border: 0;
     padding: 0;
@@ -48,7 +72,7 @@
     .sba-modal-footer {
         width: auto;
         align-self: stretch;
-        margin: 0 var(--horizontal-spacing-4) 16px; /* --nyt */
+        margin: 0 var(--horizontal-spacing-4) 10px; /* --nyt */
         font-size: 14px;
 
         a {
@@ -67,7 +91,7 @@
         svg {
             width: 1.15em;
             height: 0.9em;
-            translate: 0 -1px;
+            translate: 0 -2px;
         }
     }
 
@@ -85,9 +109,7 @@
             display: none;
         }
 
-        /* the NYT aligns the title bar at the bottom, the icons are centered instead */
         .sb-modal-top {
-            align-items: center;
             cursor: move;
             touch-action: none;
         }
@@ -106,7 +128,7 @@
             svg {
                 width: 100%;
                 height: 100%;
-                fill: var(--sba-text-color);
+                fill: currentColor;
             }
         }
 
@@ -134,20 +156,20 @@
 
         inset: auto;
         margin: 0;
-        box-shadow: 0 4px 24px hsla(0, 0%, 0%, 0.2);
+        box-shadow: var(--sba-box-shadow);
         border-radius: 6px;
 
         /* narrower than a modal, beats `.pz-desktop .sb-modal-frame` */
         .sb-modal-frame {
             width: min(420px, calc(100vw - 16px));
             overflow: hidden;
+            box-shadow: none;
         }
 
         /* title bar, beats the NYT's `.sb-modal-top` */
         .sb-modal-top {
             min-height: 0;
             padding: 7px 10px 7px 12px;
-            border-bottom: 1px solid var(--sba-border-color);
         }
 
         .sba-window-title {
@@ -164,21 +186,22 @@
             display: none;
         }
 
-        /* just a narrow margin around the table */
+        /* the table reaches the sides of the window: 1px wider on each side, so its outer borders
+           lie under the window's border (the frame clips them) and only one line shows */
         .sb-modal-content .sb-modal-body {
-            padding: 2px;
-            margin: 0;
+            padding: 2px 0;
+            margin: 0 -1px;
         }
 
         .sba-data-pane {
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1.3;
         }
 
         /* branding, small, right below the table */
         .sba-modal-footer {
             margin: 0;
-            padding: 2px 10px 6px;
+            padding: 10px 10px 6px;
             border: 0;
             font-size: 11px;
             line-height: 1.2;
@@ -216,12 +239,8 @@
         appearance: none;
         background: none;
         border: 0;
-        padding: 0 6px;
         color: var(--sba-text-color);
         cursor: pointer;
-        line-height: 1;
-        font-size: 32px;
-        font-weight: 300;
     }
 
     /* title of the compact window, see .sba-moved */

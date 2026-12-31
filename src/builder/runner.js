@@ -9,7 +9,7 @@
  * runner.js – runs the builders one after the other in a single process, and the watcher
  *
  * npm run dev    CSS -> JS -> copy to assets/js
- * npm run build  CSS -> JS (unminified and minified) -> copy to assets/js -> zip
+ * npm run build  for a release: check the release notes, remove old zips and notes -> CSS -> JS (unminified and minified) -> copy to assets/js -> zip
  * npm run watch  like dev, then rebuilds on changes
  *
  * The order matters: the JS embeds the CSS, the bookmarklet copy and the zip take the finished JS.
@@ -19,10 +19,11 @@ import chokidar from "chokidar";
 import { mode, logger, config } from "./bootstrap.js";
 import * as css from "./cssBuilder.js";
 import * as js from "./jsBuilder.js";
+import * as clean from "./cleanBuilder.js";
 import * as copy from "./copyBuilder.js";
 import * as zip from "./zipBuilder.js";
 
-const builders = mode === "prod" ? [css, js, copy, zip] : [css, js, copy];
+const builders = mode === "prod" ? [clean, css, js, copy, zip] : [css, js, copy];
 
 /**
  * Runs the given builders in order, stops at the first error

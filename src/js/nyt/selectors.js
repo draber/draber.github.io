@@ -85,6 +85,8 @@ export const classNames = {
     hiveInputNonEmpty: "non-empty",
     modalWrapper: "sb-modal-wrapper",
     hiveActionPrefix: "hive-action__",
+    // turns on the page's own dark mode, normally set in the app only
+    displaySettings: "display-settings-enabled",
 };
 
 /**

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sba-symbols"
      style="position: absolute; inline-size: 0; block-size: 0; overflow: hidden">
-    <symbol id="sba-icon-grid" viewBox="0 0 13 13">
-        <path d="m0 0v13h13v-13h-13zm1 1h5v5h-5v-5zm6 0h5v5h-5v-5zm-6 6h5v5h-5v-5zm6 0h5v5h-5v-5z"/>
+    <symbol id="sba-icon-grid" viewBox="0 0 11 11">
+        <path d="m0 0v11h11v-11h-11zm1 1h4v4h-4v-4zm5 0h4v4h-4v-4zm-5 5h4v4h-4v-4zm5 0h4v4h-4v-4z"/>
     </symbol>
     <symbol id="sba-icon-close" viewBox="0 0 16 16">
         <path d="M2 3.75 L3.75 2 L8 6.25 L12.25 2 L14 3.75 L9.75 8 L14 12.25 L12.25 14 L8 9.75 L3.75 14 L2 12.25 L6.25 8Z"/>

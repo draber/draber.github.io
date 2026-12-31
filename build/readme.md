@@ -18,10 +18,12 @@ npm i
 npm run build
 ```
 
-This creates two different IIFE bundles, a compressed and an uncompressed version of the same code base. It depends on the store which version is used in the extension.
+`npm run build` is the build for a release: it needs the release notes of the current version in `build/`, removes the zips and release notes of older versions and creates two IIFE bundles, an uncompressed and a compressed version of the same code base, plus the store package `build/build-<version>.zip`. The extension loads the compressed version; the uncompressed one is part of the package for anyone who wants to read the code.
+
+For a test build use `npm run dev` (uncompressed only, no zip) or `npm run watch` (the same, rebuilt on every change).
 
 ## Source code
-The source code of this extension is available on [GitHub](https://github.com/draber/draber.github.io]). 
+The source code of this extension is available on [GitHub](https://github.com/draber/draber.github.io). 
 
-- [Source code](https://github.com/draber/draber.github.io/tree/main/src/app)
+- [Source code](https://github.com/draber/draber.github.io/tree/main/src)
 - [License](https://github.com/draber/draber.github.io/blob/main/LICENSE.md)

@@ -1,0 +1,100 @@
+/**
+ *  Spelling Bee Assistant is an add-on for Spelling Bee, the New York Times’ popular word puzzle
+ *
+ *  Copyright (C) 2020  Dieter Raber
+ *  https://www.gnu.org/licenses/gpl-3.0.en.html
+ */
+
+/* The page colours itself in its dark mode, see colors.css for the tint.
+   These are the parts that keep fixed light colours there; they get the page's own roles. */
+body[data-mode="dark"].display-settings-enabled {
+    /* modals and our pop-ups on the page's background: the page's own 16 % is too light,
+       tables and lighter areas inside lose their contrast */
+    --bg-modal: var(--bg-page); /* --nyt */
+    /* moments (Queen Bee, Genius …) too, the page has 11 % there: two backgrounds above each other */
+    --bg-moment: var(--bg-page); /* --nyt */
+    /* the page's scrim lets too much through (38 %) */
+    --bg-scrim: var(--sba-modal-bg-color); /* --nyt */
+    /* the page's text is nearly white (97 %), too bright on the dark background */
+    --text: var(--sba-text-color); /* --nyt */
+
+    /* native controls and scrollbars */
+    color-scheme: dark;
+    /* shows around the game, e.g. behind the title and date */
+    background: var(--bg-page); /* --nyt */
+    color: var(--text); /* --nyt */
+
+    .pz-footer {
+        background-color: var(--bg-page); /* --nyt */
+        color: var(--text); /* --nyt */
+    }
+
+    .pz-ad-box {
+        border-color: var(--stroke-tertiary); /* --nyt */
+        background-color: var(--bg-page); /* --nyt */
+    }
+
+    /* modals and our pop-ups stand out from the page by a border */
+    .sb-modal-frame {
+        border: 1px solid var(--stroke-tertiary); /* --nyt */
+    }
+
+    .pz-modal__title {
+        color: var(--text); /* --nyt */
+    }
+
+    .pz-modal__button.white {
+        background-color: var(--bg-page); /* --nyt */
+        color: var(--text); /* --nyt */
+
+        &:hover {
+            background-color: var(--bg-toolbar-selected); /* --nyt */
+        }
+    }
+
+    .pz-nav__hamburger-inner,
+    .pz-nav__hamburger-inner::before,
+    .pz-nav__hamburger-inner::after {
+        background-color: var(--text); /* --nyt */
+    }
+
+    /* the page shows a light grey box on the focused hamburger */
+    #js-nav-burger:focus {
+        background-color: transparent;
+    }
+
+    #js-logo-nav {
+        rect {
+            fill: var(--bg-page); /* --nyt */
+        }
+
+        path {
+            fill: var(--text); /* --nyt */
+        }
+    }
+
+    /* the caret next to the stats on the Queen Bee and Genius screens: the page has a dark version,
+       but its rule never matches (it asks for a module-scoped copy of display-settings-enabled).
+       Matched by the stable part of the class name, without the hash. */
+    [class*="StatsOnCongratsMoments-module_inline_right_caret"] {
+        filter: invert(1);
+    }
+
+    /* the page has dark versions of its other icons, not of this one */
+    .sb-kebob .sb-bob-arrow {
+        background-position: -1000px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.85;
+            filter: invert(1);
+            background-image: inherit;
+            background-repeat: inherit;
+            background-position: center;
+            background-size: inherit;
+        }
+    }
+}

@@ -1,6 +1,6 @@
 /**
  *  Spelling Bee Assistant is an add-on for Spelling Bee, the New York Times’ popular word puzzle
- * 
+ *
  *  Copyright (C) 2020  Dieter Raber
  *  https://www.gnu.org/licenses/gpl-3.0.en.html
  */
@@ -10,10 +10,13 @@
     --sba-red: #c00;
 }
 
-[data-sba-theme] {
+/* the page switches with body[data-mode], see nyt.setDisplayMode() */
+body[data-mode] {
     --sba-dhue: 0;
     --sba-dsat: 0%;
     --sba-dlig: 7%;
+    /* one shadow for everything that floats: grid, both menus; light from the top left */
+    --sba-box-shadow: 2px 2px 5px var(--sba-box-shadow-color);
     --sba-link-hue: 206;
     --sba-shadow-light-color: hsl(49, 96%, 50%, 0.35);
     --sba-shadow-dark-color: hsl(49, 96%, 50%, 0.7);
@@ -23,7 +26,7 @@
 /* add new themes here
    you can add any key as long as you do it in all themes
    CSS variables are named '--sba-' + key + '-color', e.g. --sba-foo-color */
-[data-sba-theme="light"] {
+body[data-mode] {
     --sba-text-color: hsl(0, 0%, 0%);
     --sba-site-text-color: hsl(0, 0%, 0%, 0.9);
     --sba-body-bg-color: hsl(0, 0%, 100%);
@@ -31,7 +34,7 @@
     --sba-border-color: hsl(0, 0%, 86%);
     --sba-area-bg-color: hsl(0, 0%, 90%);
     --sba-invalid-color: hsla(0, 0%, 63%, 1);
-    --sba-menu-hover-color: hsl(0, 0%, 96%);
+    --sba-menu-hover-color: var(--bg-toolbar-selected); /* --nyt, switches with the mode by itself */
     --sba-head-row-bg-color: hsl(0, 0%, 96%);
     --sba-card-color: hsl(52, 93%, 55%, 0.1);
     --sba-link-color: hsl(var(--sba-link-hue), 45%, 38%);
@@ -43,9 +46,10 @@
     --sba-toggle-off-bg-color: hsl(0, 0%, 65%);
     --sba-toggle-handle-color: hsl(0, 100%, 100%);
     --sba-toggle-border-color: hsl(0, 0%, 90%);
+    --sba-box-shadow-color: hsl(0, 0%, 0%, 0.1);
 }
 
-[data-sba-theme="dark"] {
+body[data-mode="dark"].display-settings-enabled {
     --sba-text-color: hsl(var(--sba-dhue), var(--sba-dsat), 85%);
     --sba-site-text-color: hsl(var(--sba-dhue), var(--sba-dsat), 100%, 0.9);
     --sba-body-bg-color: hsl(var(--sba-dhue), var(--sba-dsat), var(--sba-dlig));
@@ -53,7 +57,6 @@
     --sba-border-color: hsl(var(--sba-dhue), var(--sba-dsat), 20%);
     --sba-area-bg-color: hsl(var(--sba-dhue), var(--sba-dsat), 22%);
     --sba-invalid-color: hsl(var(--sba-dhue), var(--sba-dsat), 40%);
-    --sba-menu-hover-color: hsl(var(--sba-dhue), var(--sba-dsat), 22%);
     --sba-head-row-bg-color: hsl(var(--sba-dhue), var(--sba-dsat), 13%);
     --sba-card-color: hsl(var(--sba-dhue), var(--sba-dsat), 22%);
     --sba-link-color: hsl(var(--sba-link-hue), 90%, 64%);
@@ -65,4 +68,30 @@
     --sba-toggle-off-bg-color: hsl(90, 0%, 80%);
     --sba-toggle-handle-color: hsl(var(--sba-dhue), var(--sba-dsat), 22%);
     --sba-toggle-border-color: hsl(var(--sba-dhue), var(--sba-dsat), 22%);
+    --sba-box-shadow-color: hsl(0 0% 0% / 0.5); /* a light shadow glows in the dark */
+}
+
+/* The page's grey palette, tinted with the SBA hue and saturation, dark mode only.
+   Lightness as on the page; the page's dark roles point to these, so they follow. */
+body[data-mode="dark"].display-settings-enabled {
+    --dark-black: hsl(var(--sba-dhue) var(--sba-dsat) 7%); /* --nyt */
+    --med-black: hsl(var(--sba-dhue) var(--sba-dsat) 11%); /* --nyt */
+    --black: hsl(var(--sba-dhue) var(--sba-dsat) 16%); /* --nyt */
+    --darkest-gray: hsl(var(--sba-dhue) var(--sba-dsat) 21%); /* --nyt */
+    --sb-dark-gray: hsl(var(--sba-dhue) var(--sba-dsat) 23%); /* --nyt */
+    --extra-dark-gray: hsl(var(--sba-dhue) var(--sba-dsat) 26%); /* --nyt */
+    --darker-gray: hsl(var(--sba-dhue) var(--sba-dsat) 35%); /* --nyt */
+    --dark-gray: hsl(var(--sba-dhue) var(--sba-dsat) 45%); /* --nyt */
+    --gray2: hsl(var(--sba-dhue) var(--sba-dsat) 55%); /* --nyt */
+    --gray: hsl(var(--sba-dhue) var(--sba-dsat) 59%); /* --nyt */
+    --light-gray: hsl(var(--sba-dhue) var(--sba-dsat) 64%); /* --nyt */
+    --lighter-gray: hsl(var(--sba-dhue) var(--sba-dsat) 73%); /* --nyt */
+    --extra-light-gray: hsl(var(--sba-dhue) var(--sba-dsat) 87%); /* --nyt */
+    --cool-gray: hsl(var(--sba-dhue) var(--sba-dsat) 97%); /* --nyt */
+    --white: hsl(var(--sba-dhue) var(--sba-dsat) 100%); /* --nyt */
+    --scrim: hsl(var(--sba-dhue) var(--sba-dsat) 7% / 0.38); /* --nyt */
+    --light-hover: hsl(var(--sba-dhue) var(--sba-dsat) 7% / 0.12); /* --nyt */
+    --white-hover2: hsl(var(--sba-dhue) var(--sba-dsat) 97% / 0.16); /* --nyt */
+    --white-hover: hsl(var(--sba-dhue) var(--sba-dsat) 100% / 0.8); /* --nyt */
+    --light-scrim: hsl(var(--sba-dhue) var(--sba-dsat) 100% / 0.38); /* --nyt */
 }

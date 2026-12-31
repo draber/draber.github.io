@@ -216,10 +216,10 @@ describe("app", () => {
             grid().ui.classList.add("sba-moved");
         });
 
-        it("uses icons of the same size for moving and closing", () => {
+        it("uses its own close icon in every pop-up, next to the move icon in floating ones", () => {
             expect(grid().ui.querySelector(".sb-modal-close svg")).not.toBeNull();
             expect(grid().ui.querySelector(".sba-move-handle svg")).not.toBeNull();
-            expect(plugin("milestones").popup.ui.querySelector(".sb-modal-close").textContent).toBe("×");
+            expect(plugin("milestones").popup.ui.querySelector(".sb-modal-close svg")).not.toBeNull();
         });
 
         it("turns into a regular pop-up below 768px, an open one when it closes", () => {
@@ -446,23 +446,16 @@ describe("app", () => {
             app.toggle();
             expect(document.body.dataset.sbaActive).toBe("true");
         });
-    });
 
-    describe("restart", () => {
-        it("removes the old instance completely, like when the bookmarklet runs on top of the add-on", async () => {
-            // fresh modules, add-on and bookmarklet are separate bundles
-            vi.resetModules();
-            const { default: App } = await import("../src/js/modules/app.js");
-            const ready = new Promise((resolve) => document.addEventListener("sbaReady", resolve, { once: true }));
-            const second = new App(document.querySelector("#js-hook-game-wrapper"));
-            await ready;
-            expect($$("[data-id='sbaApp']")).toHaveLength(1);
-            expect($$(".pz-toolbar-button__sba")).toHaveLength(1);
-            expect($$('[data-ui="submenu"]')).toHaveLength(1);
-            expect($$('[data-ui="grid"][popover]')).toHaveLength(1);
-            // a reload forgets where the grid was
-            expect(second.plugins.get("grid").popup.isMoved).toBe(false);
-            app = second;
+        it("switches the page's own dark mode and stores the choice", () => {
+            const before = document.body.dataset.mode;
+            const after = before === "dark" ? "light" : "dark";
+            plugin("darkMode").toggleColorScheme();
+            expect(document.body.classList.contains("display-settings-enabled")).toBe(true);
+            expect(document.body.dataset.mode).toBe(after);
+            expect(localStorage.getItem("nyt-spelling-bee-display-mode")).toBe(after);
+            plugin("darkMode").toggleColorScheme();
+            expect(document.body.dataset.mode).toBe(before);
         });
     });
 });

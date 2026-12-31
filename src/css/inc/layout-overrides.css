@@ -1,0 +1,152 @@
+/**
+ *  Layout adjustments to the game page. The toolbar on desktop and mobile, the rest on desktop only.
+ *  Every selector here falls back to the page's own look if it doesn't match.
+ */
+
+/* Toolbar, desktop and mobile alike (mobile: inside #js-mobile-toolbar, also 48px high):
+   one look for every entry, whatever the page made of each */
+:is(.pz-desktop, .pz-mobile) .pz-toolbar-right {
+    /* caret for More and Assistant, 11 x 10, see below */
+    /* spacing between the entries and between text and icon, one place to tune it */
+    --sba-toolbar-padding: 9px;
+    --sba-toolbar-gap: 4px;
+    --sba-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cpath d='M1.5 3 5.5 7 9.5 3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    display: flex;
+    align-items: stretch;
+    font-size: 1rem;
+    line-height: 3;
+
+    /* wrappers around Stats (span) and More (div) */
+    & > :not(button, a) {
+        display: flex;
+        padding: 0;
+    }
+
+    /* the entries, direct or inside a wrapper; beats `button.pz-dropdown__button` */
+    & > :is(button, a),
+    & > * > :is(button, a) {
+        display: flex;
+        align-items: center;
+        gap: var(--sba-toolbar-gap);
+        margin: 0;
+        padding: 0 var(--sba-toolbar-padding);
+        /* More sets the whole font shorthand (family, weight, size, line-height); everything inherits from the bar */
+        font: inherit;
+
+        /* !important only because More has the page's own !important background;
+           only where there is a real hover, on touch screens it sticks after a tap */
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--sba-menu-hover-color) !important;
+                color: var(--text); /* --nyt */
+            }
+        }
+    }
+
+    /* More: mobile sets its own padding with a stronger selector */
+    & .pz-dropdown > .pz-dropdown__button {
+        padding-inline: var(--sba-toolbar-padding);
+    }
+
+    /* the gap does the spacing, for Hints' external icon as for More's caret;
+       bar entries only, mobile keeps the page's layout of the open menu */
+    & > :is(button, a) > .pz-toolbar-icon,
+    & .pz-dropdown > .pz-dropdown__button > .pz-dropdown__label {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* More: a caret instead of the border triangle.
+       11px wide: the tip sits in the middle of a pixel; 10px high: centred without a half pixel in the 48px bar */
+    & .pz-dropdown__arrow {
+        width: 11px;
+        height: 10px;
+        margin: 0; /* mobile nudges it down */
+        border: 0;
+        background-color: currentColor;
+        mask: var(--sba-caret) center / contain no-repeat;
+
+        &.reverse {
+            rotate: 180deg;
+        }
+    }
+
+    /* Assistant: the same caret, so it reads as a menu like More */
+    & .pz-toolbar-button__sba::after {
+        content: "";
+        width: 11px;
+        height: 10px;
+        background-color: currentColor;
+        mask: var(--sba-caret) center / contain no-repeat;
+    }
+
+    /* menu.js sets .sba-open while the menu is open */
+    & .pz-toolbar-button__sba.sba-open::after {
+        rotate: 180deg;
+    }
+
+    /* More's menu: right below the bar, with our shadow */
+    & .pz-dropdown__list {
+        top: 3rem;
+    }
+
+    & .pz-dropdown__show + .pz-dropdown__list {
+        box-shadow: var(--sba-box-shadow);
+    }
+
+    /* its entries: the same hover as the bar (the page's is a fixed light grey on the li, under the button) */
+    @media (hover: hover) {
+        & .pz-dropdown__menu-item > :is(button, a):hover {
+            background-color: var(--sba-menu-hover-color);
+            color: var(--text); /* --nyt */
+        }
+    }
+}
+
+/* Touch screens keep :hover after a tap, so the page's own hover on Stats and Yesterday stays on.
+   The open Assistant keeps its colour; More is pinned by the page's !important anyway. */
+@media (hover: none) {
+    :is(.pz-desktop, .pz-mobile) .pz-toolbar-right .pz-toolbar-button:hover:not(.sba-open) {
+        background-color: transparent;
+    }
+}
+
+/* More's open menu on desktop: same type size as the bar, external icon spaced like Hints.
+   Mobile has its own, consistent layout for it. */
+.pz-desktop .pz-toolbar-right .pz-dropdown__menu-item {
+    & > :is(button, a) {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--sba-toolbar-gap);
+        font-size: 1rem;
+    }
+
+    & .pz-toolbar-icon {
+        margin: 0;
+    }
+}
+
+/* Assistant's menu: right below the bar as well */
+:is(.pz-desktop, .pz-mobile) [data-ui="submenu"] {
+    margin-block-start: 0;
+}
+
+/* kept from the former color-scheme.css: no shadow on the word list toggle, full-width navigation */
+.sb-toggle-expand {
+    box-shadow: none;
+}
+
+.pz-nav {
+    width: 100%;
+}
+
+/* Hive: top of the input in line with the top of the word list */
+.pz-desktop .sb-content-box {
+    align-items: start;
+
+    & .sb-controls-box {
+        padding-block-start: 68px;
+    }
+}

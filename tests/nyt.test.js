@@ -160,4 +160,24 @@ describe("NYT adapter", () => {
         expect(nyt.clickToolbarButton("yesterday")).toBe(true);
         expect(clicked).toBe(1);
     });
+    describe("dark mode", () => {
+        beforeEach(() => {
+            localStorage.removeItem("nyt-spelling-bee-display-mode");
+            document.body.classList.remove("display-settings-enabled");
+            delete document.body.dataset.mode;
+        });
+
+        it("unlocks the page's own dark mode, sets the mode and stores the choice", () => {
+            nyt.setDisplayMode("dark");
+            expect(document.body.classList.contains("display-settings-enabled")).toBe(true);
+            expect(document.body.dataset.mode).toBe("dark");
+            expect(nyt.getStoredDisplayMode()).toBe("dark");
+        });
+
+        it("sets the mode without storing it, so the system keeps deciding", () => {
+            nyt.setDisplayMode("light", false);
+            expect(document.body.dataset.mode).toBe("light");
+            expect(nyt.getStoredDisplayMode()).toBeNull();
+        });
+    });
 });
