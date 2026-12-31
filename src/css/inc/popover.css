@@ -18,6 +18,30 @@
         box-sizing: border-box;
     }
 
+    /* the page aligns its title bar at the bottom; our icons sit centered in it, in every pop-up alike
+       (the bar keeps the page's height, so titles start at the same place) */
+    .sb-modal-top {
+        align-items: center;
+    }
+
+    /* our own close icon in every pop-up, drawn on a 16px grid and shown at 16px, in the text colour;
+       beats the page's .sb-modal-close, which is made for its × character */
+    .sb-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        line-height: 1;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+    }
+
     /* reset the browser's default popover styles */
     border: 0;
     padding: 0;
@@ -85,9 +109,7 @@
             display: none;
         }
 
-        /* the NYT aligns the title bar at the bottom, the icons are centered instead */
         .sb-modal-top {
-            align-items: center;
             cursor: move;
             touch-action: none;
         }
@@ -106,7 +128,7 @@
             svg {
                 width: 100%;
                 height: 100%;
-                fill: var(--sba-text-color);
+                fill: currentColor;
             }
         }
 
@@ -164,10 +186,11 @@
             display: none;
         }
 
-        /* just a narrow margin around the table */
+        /* the table reaches the sides of the window: 1px wider on each side, so its outer borders
+           lie under the window's border (the frame clips them) and only one line shows */
         .sb-modal-content .sb-modal-body {
-            padding: 2px;
-            margin: 0;
+            padding: 2px 0;
+            margin: 0 -1px;
         }
 
         .sba-data-pane {
@@ -216,12 +239,8 @@
         appearance: none;
         background: none;
         border: 0;
-        padding: 0 6px;
         color: var(--sba-text-color);
         cursor: pointer;
-        line-height: 1;
-        font-size: 32px;
-        font-weight: 300;
     }
 
     /* title of the compact window, see .sba-moved */

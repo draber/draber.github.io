@@ -37,7 +37,7 @@
         /* !important only because More has the page's own !important background */
         &:hover {
             background-color: var(--sba-menu-hover-color) !important;
-            color: var(--sba-text-color);
+            color: var(--text); /* --nyt */
         }
     }
 
@@ -95,7 +95,7 @@
     /* its entries: the same hover as the bar (the page's is a fixed light grey on the li, under the button) */
     & .pz-dropdown__menu-item > :is(button, a):hover {
         background-color: var(--sba-menu-hover-color);
-        color: var(--sba-text-color);
+        color: var(--text); /* --nyt */
     }
 }
 
@@ -118,6 +118,15 @@
 /* Assistant's menu: right below the bar as well */
 :is(.pz-desktop, .pz-mobile) [data-ui="submenu"] {
     margin-block-start: 0;
+}
+
+/* kept from the former color-scheme.css: no shadow on the word list toggle, full-width navigation */
+.sb-toggle-expand {
+    box-shadow: none;
+}
+
+.pz-nav {
+    width: 100%;
 }
 
 /* Hive: top of the input in line with the top of the word list */

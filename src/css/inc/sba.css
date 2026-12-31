@@ -631,6 +631,46 @@ progress {
     }
 }
 
+/* Light | Dark | System in the Dark Mode pop-up; the radios stay reachable by keyboard */
+.sba-mode-control {
+    display: flex;
+    width: fit-content;
+    margin-block-end: 16px;
+    border: 1px solid var(--stroke-tertiary); /* --nyt */
+    border-radius: 4px;
+    overflow: hidden;
+
+    label {
+        position: relative;
+        cursor: pointer;
+
+        & + label span {
+            border-inline-start: 1px solid var(--stroke-tertiary); /* --nyt */
+        }
+    }
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+
+        &:checked + span {
+            background: var(--bg-toolbar-selected); /* --nyt */
+            font-weight: 700;
+        }
+
+        &:focus-visible + span {
+            outline: 2px solid var(--sb-yellow); /* --nyt */
+            outline-offset: -2px;
+        }
+    }
+
+    span {
+        display: block;
+        padding: 6px 16px;
+    }
+}
+
 .sba-color-selector {
     display: flex;
     justify-content: space-around;
@@ -686,13 +726,6 @@ progress {
             width: 25%;
             aspect-ratio: 1 / 1;
             padding: 2px;
-
-            &:has([for="sbaH360"]) {
-                width: 100%;
-                line-height: 50px;
-                aspect-ratio: auto;
-                height: auto;
-            }
         }
 
         label {
@@ -702,17 +735,13 @@ progress {
             cursor: pointer;
             text-align: center;
             height: 100%;
-
-            &[for="sbaH360"] {
-                color: var(--sba-highlight-text-color);
-            }
         }
 
         input {
             position: absolute;
             left: -100px;
 
-            &:checked ~ label:not([for="sbaH360"]) {
+            &:checked ~ label {
                 border-color: var(--sb-yellow); /* --nyt */
             }
         }
@@ -730,37 +759,16 @@ progress {
     }
 }
 
-/* the desktop toolbar is rendered inside the game (.pz-toolbar-right), not in #portal-game-toolbar */
-:is(#portal-game-toolbar, #js-mobile-toolbar, .pz-toolbar-right) {
-    * {
-        color: var(--sba-text-color);
-        border-color: var(--sba-border-color);
-
-        &::selection {
-            background-color: var(--sba-body-bg-color);
-        }
-    }
-
-    .pz-dropdown__arrow {
-        border-top-color: var(--sba-text-color);
-        border-bottom-color: var(--sba-text-color);
-        border-right-color: transparent;
-        border-left-color: transparent;
-    }
-}
-
-.pz-mobile .pz-toolbar-button__sba {
-    color: var(--sba-text-color);
+/* the toolbar takes the page's colours; no selection highlight when clicking fast
+   (the desktop toolbar is rendered inside the game, .pz-toolbar-right, not in #portal-game-toolbar) */
+:is(#portal-game-toolbar, #js-mobile-toolbar, .pz-toolbar-right) *::selection {
+    background-color: transparent;
 }
 
 body[data-mode="dark"].display-settings-enabled {
+    /* the page has no dark version of this icon */
     .conversion-banner__icon {
         filter: invert(1);
-    }
-
-    :is(.sb-stats-bar-rank__word-count, .sb-stats-bar-rank__text) {
-        filter: contrast(99%);
-        color: #999;
     }
 }
 
@@ -797,7 +805,7 @@ body[data-mode] {
 [data-ui="submenu"] li {
     &:hover {
         background: var(--sba-menu-hover-color);
-        color: var(--sba-text-color);
+        color: var(--text); /* --nyt */
     }
 
     &::selection {
@@ -807,7 +815,7 @@ body[data-mode] {
 
 [data-ui="menu"].sba-open {
     background: var(--sba-menu-hover-color);
-    color: var(--sba-text-color);
+    color: var(--text); /* --nyt */
 }
 
 [data-ui="shortcuts"] {

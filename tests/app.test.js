@@ -216,10 +216,10 @@ describe("app", () => {
             grid().ui.classList.add("sba-moved");
         });
 
-        it("uses icons of the same size for moving and closing", () => {
+        it("uses its own close icon in every pop-up, next to the move icon in floating ones", () => {
             expect(grid().ui.querySelector(".sb-modal-close svg")).not.toBeNull();
             expect(grid().ui.querySelector(".sba-move-handle svg")).not.toBeNull();
-            expect(plugin("milestones").popup.ui.querySelector(".sb-modal-close").textContent).toBe("×");
+            expect(plugin("milestones").popup.ui.querySelector(".sb-modal-close svg")).not.toBeNull();
         });
 
         it("turns into a regular pop-up below 768px, an open one when it closes", () => {
@@ -456,6 +456,28 @@ describe("app", () => {
             expect(localStorage.getItem("nyt-spelling-bee-display-mode")).toBe(after);
             plugin("darkMode").toggleColorScheme();
             expect(document.body.dataset.mode).toBe(before);
+        });
+
+        it("follows the system again with System, and the pop-up shows the choice", () => {
+            const darkMode = plugin("darkMode");
+            const key = "nyt-spelling-bee-display-mode";
+            const shown = () => darkMode.popup.ui.querySelector(".sba-mode-control input:checked").value;
+            darkMode.applyModeChoice("dark");
+            expect(localStorage.getItem(key)).toBe("dark");
+            expect(shown()).toBe("dark");
+
+            darkMode.applyModeChoice("system");
+            expect(localStorage.getItem(key)).toBeNull();
+            // the test system is light, see tests/support/setup.js
+            expect(document.body.dataset.mode).toBe("light");
+            expect(darkMode.getModeChoice()).toBe("system");
+            expect(shown()).toBe("system");
+
+            // Shift+Alt+D always makes an explicit choice
+            darkMode.toggleColorScheme();
+            expect(localStorage.getItem(key)).toBe("dark");
+            expect(shown()).toBe("dark");
+            darkMode.applyModeChoice("system");
         });
     });
 

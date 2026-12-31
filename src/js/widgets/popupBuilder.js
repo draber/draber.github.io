@@ -125,8 +125,8 @@ class PopupBuilder {
                     label: "Close",
                 },
                 classNames: ["sb-modal-close"],
-                // floating pop-ups use icons of the same size for moving and closing, so they line up
-                content: this.floating ? icon("close") : "×",
+                // our own icon in every pop-up; in floating ones it lines up with the move icon
+                content: icon("close"),
                 events: {
                     click: () => this.toggle(false),
                 },

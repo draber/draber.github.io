@@ -7,6 +7,7 @@ import os from "os";
 import path from "path";
 import { outdated } from "../src/builder/cleanBuilder.js";
 import { getFiles } from "../src/builder/zipBuilder.js";
+import contentFileBuilder from "../src/builder/content-file-builder.js";
 
 describe("store package", () => {
     let dir;
@@ -44,5 +45,29 @@ describe("clean step", () => {
 
     it("leaves everything alone when there is nothing old", () => {
         expect(outdated(["build-6.2.0.zip", "release-notes.6.2.0.md", "readme.md"], "6.2.0")).toEqual([]);
+    });
+});
+
+describe("content script", () => {
+    const build = () => {
+        let source = "";
+        contentFileBuilder({ name: "spelling-bee-assistant" }, "spelling-bee-assistant.js").generateBundle.call({
+            emitFile: (file) => (source = file.source),
+        });
+        return source;
+    };
+
+    afterEach(() => {
+        document.body.classList.remove("display-settings-enabled");
+        document.getElementById("spelling-bee-assistant")?.remove();
+        delete window.chrome;
+    });
+
+    it("unlocks the page's own dark mode, then adds the assistant once", () => {
+        window.chrome = { runtime: { getURL: (file) => file } };
+        new Function(build())();
+        new Function(build())();
+        expect(document.body.classList.contains("display-settings-enabled")).toBe(true);
+        expect(document.querySelectorAll("#spelling-bee-assistant")).toHaveLength(1);
     });
 });

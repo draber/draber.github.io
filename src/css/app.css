@@ -5,7 +5,7 @@
  *  https://www.gnu.org/licenses/gpl-3.0.en.html
  */
 @import "inc/colors.css";
-@import "inc/color-scheme.css";
+@import "inc/dark-mode.css";
 @import "inc/sba.css";
 @import "inc/layout.css";
 @import "inc/layout-overrides.css";
