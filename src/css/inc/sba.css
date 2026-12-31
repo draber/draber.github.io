@@ -631,46 +631,6 @@ progress {
     }
 }
 
-/* Light | Dark | System in the Dark Mode pop-up; the radios stay reachable by keyboard */
-.sba-mode-control {
-    display: flex;
-    width: fit-content;
-    margin-block-end: 16px;
-    border: 1px solid var(--stroke-tertiary); /* --nyt */
-    border-radius: 4px;
-    overflow: hidden;
-
-    label {
-        position: relative;
-        cursor: pointer;
-
-        & + label span {
-            border-inline-start: 1px solid var(--stroke-tertiary); /* --nyt */
-        }
-    }
-
-    input {
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-
-        &:checked + span {
-            background: var(--bg-toolbar-selected); /* --nyt */
-            font-weight: 700;
-        }
-
-        &:focus-visible + span {
-            outline: 2px solid var(--sb-yellow); /* --nyt */
-            outline-offset: -2px;
-        }
-    }
-
-    span {
-        display: block;
-        padding: 6px 16px;
-    }
-}
-
 .sba-color-selector {
     display: flex;
     justify-content: space-around;
@@ -726,6 +686,13 @@ progress {
             width: 25%;
             aspect-ratio: 1 / 1;
             padding: 2px;
+
+            &:has([for="sbaH360"]) {
+                width: 100%;
+                line-height: 50px;
+                aspect-ratio: auto;
+                height: auto;
+            }
         }
 
         label {
@@ -735,13 +702,17 @@ progress {
             cursor: pointer;
             text-align: center;
             height: 100%;
+
+            &[for="sbaH360"] {
+                color: var(--sba-highlight-text-color);
+            }
         }
 
         input {
             position: absolute;
             left: -100px;
 
-            &:checked ~ label {
+            &:checked ~ label:not([for="sbaH360"]) {
                 border-color: var(--sb-yellow); /* --nyt */
             }
         }

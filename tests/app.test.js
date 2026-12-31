@@ -457,28 +457,6 @@ describe("app", () => {
             plugin("darkMode").toggleColorScheme();
             expect(document.body.dataset.mode).toBe(before);
         });
-
-        it("follows the system again with System, and the pop-up shows the choice", () => {
-            const darkMode = plugin("darkMode");
-            const key = "nyt-spelling-bee-display-mode";
-            const shown = () => darkMode.popup.ui.querySelector(".sba-mode-control input:checked").value;
-            darkMode.applyModeChoice("dark");
-            expect(localStorage.getItem(key)).toBe("dark");
-            expect(shown()).toBe("dark");
-
-            darkMode.applyModeChoice("system");
-            expect(localStorage.getItem(key)).toBeNull();
-            // the test system is light, see tests/support/setup.js
-            expect(document.body.dataset.mode).toBe("light");
-            expect(darkMode.getModeChoice()).toBe("system");
-            expect(shown()).toBe("system");
-
-            // Shift+Alt+D always makes an explicit choice
-            darkMode.toggleColorScheme();
-            expect(localStorage.getItem(key)).toBe("dark");
-            expect(shown()).toBe("dark");
-            darkMode.applyModeChoice("system");
-        });
     });
 
     describe("restart", () => {

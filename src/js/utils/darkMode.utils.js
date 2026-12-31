@@ -64,20 +64,6 @@ export const utils = (self) => ({
 
 
     /**
-     * What the user chose: 'light' or 'dark' if stored (the page's choice first, SBA's from before 6.2.0 second),
-     * otherwise 'system'
-     * @returns {String} 'light' | 'dark' | 'system'
-     */
-    getModeChoice() {
-        const stored = nyt.getStoredDisplayMode();
-        if (self.isValidMode(stored)) {
-            return stored;
-        }
-        const own = settings.get(`options.${self.key}.mode`);
-        return self.isValidMode(own) ? own : "system";
-    },
-
-    /**
      * Retrieve the current configuration of the color mode
      * @returns {Object} {{ mode: 'light' | 'dark', hsl: { hue: number, sat: number, lig: number }}}
      */

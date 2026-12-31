@@ -31,7 +31,7 @@ class DarkMode extends Plugin {
         }
         this.popup.toggle(true);
         // keyboard users can pick a color with the arrow keys right away
-        fn.$(`.${prefix("swatches", "d")} input:checked`, this.popup.ui)?.focus();
+        fn.$("input:checked", this.popup.ui)?.focus();
         return this;
     }
 
@@ -55,24 +55,7 @@ class DarkMode extends Plugin {
         if (storeMode) {
             settings.set(`options.${this.key}.mode`, scheme.mode);
         }
-        this.syncModeControl();
         return this;
-    }
-
-    /**
-     * Light, dark or system, as picked in the pop-up.
-     * Light and dark are stored as explicit choice; system removes it, then the page follows the system.
-     * @param {String} choice 'light' | 'dark' | 'system'
-     * @returns {DarkMode}
-     */
-    applyModeChoice(choice) {
-        if (choice !== "system") {
-            return this.applyColorScheme({ ...this.ensureValidColorScheme(), mode: choice });
-        }
-        nyt.clearStoredDisplayMode();
-        // also marks an earlier SBA choice as replaced, so it isn't handed to the page again on the next start
-        settings.set(`options.${this.key}.mode`, "system");
-        return this.applyColorScheme(this.ensureValidColorScheme(), false);
     }
 
     /**
@@ -100,13 +83,6 @@ class DarkMode extends Plugin {
             this.isValidMode(nyt.getStoredDisplayMode()) || this.isValidMode(settings.get(`options.${this.key}.mode`));
         this.applyColorScheme(null, hasChoice);
 
-        // with 'system', follow when the system switches
-        window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
-            if (this.getModeChoice() === "system") {
-                this.applyColorScheme(null, false);
-            }
-        });
-
         this.menu = {
             action: "popup",
         };
@@ -131,13 +107,10 @@ class DarkMode extends Plugin {
             .setContent("subtitle", this.description)
             .setContent(
                 "body",
-                fn.toNode([
-                    this.getModeControl(),
-                    fn.div({
-                        classNames: [prefix("color-selector", "d")],
-                        content: [this.getSwatches(), this.getHive()],
-                    }),
-                ])
+                fn.div({
+                    classNames: [prefix("color-selector", "d")],
+                    content: [this.getSwatches(), this.getHive()],
+                })
             );
     }
 }

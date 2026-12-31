@@ -449,17 +449,6 @@ const getStoredDisplayMode = () => {
     }
 };
 
-/**
- * Remove the stored choice, the page follows the system again
- */
-const clearStoredDisplayMode = () => {
-    try {
-        localStorage.removeItem(displayModeKey);
-    } catch (e) {
-        // storage unavailable, nothing stored
-    }
-};
-
 export default {
     selectors,
     getGameWrapper,
@@ -486,6 +475,5 @@ export default {
     getHiveInput,
     setDisplayMode,
     getStoredDisplayMode,
-    clearStoredDisplayMode,
     selfCheck,
 };

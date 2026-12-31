@@ -11,103 +11,59 @@ import hive from "../modules/hive.js";
 
 export const ui = (self) => ({
     /**
-     * Light | Dark | System, the mode as the user chose it
+     * Build a single swatch
+     * @param {Object} scheme {{ mode: 'light' | 'dark', hsl: { hue: number, sat: number, lig: number }}}
+     * @param {String} content
      * @returns {HTMLElement}
      */
-    getModeControl() {
-        const choice = self.getModeChoice();
-        self.modeControl = fn.div({
-            classNames: [prefix("mode-control", "d")],
-            attributes: {
-                role: "radiogroup",
-            },
-            aria: {
-                label: "Mode",
-            },
-            content: ["light", "dark", "system"].map((mode) =>
-                fn.label({
-                    content: [
-                        fn.input({
-                            attributes: {
-                                type: "radio",
-                                name: prefix("mode", "d"),
-                                value: mode,
-                                checked: mode === choice,
-                            },
-                            events: {
-                                change: () => self.applyModeChoice(mode),
-                            },
-                        }),
-                        fn.span({
-                            content: mode.charAt(0).toUpperCase() + mode.slice(1),
-                        }),
-                    ],
-                })
-            ),
-        });
-        return self.modeControl;
-    },
-
-    /**
-     * Show the current choice in the mode control, e.g. after Shift+Alt+D
-     * @returns {void}
-     */
-    syncModeControl() {
-        if (!self.modeControl) {
-            return;
+    getSwatch(scheme, content = "") {
+        let isCurrent = self.colorSchemesAreEqual(scheme, self.ensureValidColorScheme());
+        // The color for the reset swatch are always white, it stores, however, the dark mode colors along with mode = light
+        let btnConfig = structuredClone(scheme);
+        let background;
+        if (scheme.mode === "light") {
+            btnConfig.hsl = {
+                hue: 360,
+                sat: 100,
+                lig: 100,
+            };
+            background = self.cssHslFromColorScheme(btnConfig);
         }
-        const choice = self.getModeChoice();
-        fn.$$("input", self.modeControl).forEach((input) => {
-            input.checked = input.value === choice;
-        });
-    },
-
-    /**
-     * Build a single swatch: a hue for the dark mode
-     * @param {Object} scheme {{ mode: 'dark', hsl: { hue: number, sat: number, lig: number }}}
-     * @returns {HTMLElement}
-     */
-    getSwatch(scheme) {
-        const current = self.ensureValidColorScheme();
-        const isCurrent = self.colorSchemesAreEqual({ ...scheme, mode: current.mode }, current);
-        // shown with lig: 22, the standard for hive cells, so the tiles aren't too dark to tell apart
-        const background = self.cssHslFromColorScheme({
-            ...scheme,
-            hsl: {
-                ...scheme.hsl,
-                lig: 22,
-            },
-        });
-        const id = prefix("h" + scheme.hsl.hue);
+        else {
+            // Here we override it with lig: 22, which is standard for hive cells,
+            // to avoid overly dark tiles and improve visibility.
+            background = self.cssHslFromColorScheme({
+                ...scheme,
+                hsl: {
+                  ...scheme.hsl,
+                  lig: 22,
+                },
+              });
+        }
         return fn.li({
             content: [
                 fn.input({
                     attributes: {
                         name: "color-picker",
                         type: "radio",
-                        value: scheme.hsl.hue,
+                        value: btnConfig.hsl.hue,
                         checked: isCurrent,
-                        id,
+                        id: prefix("h" + btnConfig.hsl.hue),
                     },
                     events: {
                         change: () => {
-                            // a colour is for the dark mode: from light it switches to dark,
-                            // with 'system' it stays with the system
-                            if (self.getModeChoice() === "system") {
-                                self.applyColorScheme({ ...scheme, mode: self.ensureValidColorScheme().mode }, false);
-                            } else {
-                                self.applyColorScheme(scheme);
-                            }
+                            self.applyColorScheme(scheme);
                         },
                     },
                 }),
                 fn.label({
                     attributes: {
-                        htmlFor: id,
+                        htmlFor: prefix("h" + btnConfig.hsl.hue),
                     },
                     style: {
-                        background,
+                        background
                     },
+                    content,
                 }),
             ],
         });
@@ -128,6 +84,8 @@ export const ui = (self) => ({
             const sat = hue === 0 ? 0 : 25;
             swatches.append(self.getSwatch({ mode: "dark", hsl: { hue, sat, lig } }));
         }
+        // reset button
+        swatches.append(self.getSwatch({ mode: "light", hsl: { hue: 0, sat: 0, lig }} , "Return to Light Mode"));
         return swatches;
     },
 
