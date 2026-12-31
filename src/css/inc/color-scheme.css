@@ -46,7 +46,7 @@ body {
         }
     }
 
-    &[data-sba-theme="dark"] {
+    &[data-mode="dark"].display-settings-enabled {
         scrollbar-color: var(--sba-invalid-color) var(--sba-body-bg-color);
 
         .sb-message {
@@ -64,9 +64,6 @@ body {
                 &:hover {
                     color: white;
                 }
-            }
-            i {
-                filter: invert(1);
             }
         }
 
@@ -145,24 +142,8 @@ body {
             }
         }
 
-        .hive-action__shuffle {
-            position: relative;
-        }
-
         .sb-progress-value {
             font-weight: bold;
-        }
-
-        .pz-icon-close {
-            filter: invert(1);
-        }
-
-        &.pz-mobile,
-        &.pz-desktop {
-            .pz-toolbar-button,
-            .pz-dropdown__button {
-                background-color: transparent !important;
-            }
         }
 
         .pz-dropdown {
@@ -183,9 +164,8 @@ body {
             }
         }
 
-        .sb-toggle-icon,
-        .sb-kebob .sb-bob-arrow,
-        .hive-action__shuffle {
+        /* the page has dark icons for the others */
+        .sb-kebob .sb-bob-arrow {
             background-position: -1000px;
 
             &:after {
@@ -345,7 +325,7 @@ body {
     }
 }
 
-[data-sba-theme] .sb-modal-wordlist-items li,
+body[data-mode] .sb-modal-wordlist-items li,
 .sb-wordlist-items-pag > li,
 .pz-ad-box,
 .pz-game-toolbar,

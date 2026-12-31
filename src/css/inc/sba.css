@@ -490,36 +490,26 @@ progress {
 }
 
 /* the "new" dot on the menu button; at the top level, browsers ignore @keyframes inside a rule */
-@keyframes pulse-fade {
-    0% {
-        text-shadow: color-mix(in srgb, var(--sba-red) 50%, transparent) 1px 0 0;
-        opacity: 1;
-    }
-    80% {
-        text-shadow: color-mix(in srgb, var(--sba-red) 0%, transparent) 1px 0 20px;
-    }
-    100% {
-        opacity: 0;
-        text-shadow: none;
-    }
-}
-
 [data-ui="menu"] {
     position: relative;
     z-index: 1;
     anchor-name: --sba-menu;
 
+    /* something new in the menu: the page's own dot, as on Stats, in its accent colour.
+       12px, the filled part of the page's SVG; without its ring, which shows on a hovered or open button */
     &.sba-has-new {
         #sba-menu-entry-point {
+            position: relative;
+
             &::after {
-                content: "•";
-                animation: pulse-fade 9s ease-out 1 forwards;
-                animation-delay: 3s;
-                color: color-mix(in srgb, var(--sba-red) 75%, transparent);
-                font-size: 1.2em;
+                content: "";
                 position: absolute;
-                top: 0;
-                right: 3px;
+                top: 6px;
+                right: -15px; /* right above the caret */
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: var(--text-accent); /* --nyt */
             }
         }
     }
@@ -536,25 +526,26 @@ progress {
     position-anchor: --sba-menu;
     position-area: block-end span-inline-start;
     position-try-fallbacks: flip-inline;
-    color: var(--sba-text-color);
-    background: var(--sba-body-bg-color);
-    border: 1px var(--sba-border-color) solid;
-    padding: 5px;
-    width: 179px;
+    /* colours and spacing as in the page's own More menu */
+    color: var(--text); /* --nyt */
+    background: var(--bg-dropdown); /* --nyt */
+    border: 1px var(--stroke-tertiary) solid; /* --nyt */
+    padding: 0;
+    width: 180px;
     max-height: calc(100dvh - 60px);
     overflow-y: auto;
     list-style: none;
     font-family: nyt-franklin, sans-serif;
-    box-shadow: 0 3px 12px hsla(0, 0%, 0%, 0.15);
+    box-shadow: var(--sba-box-shadow);
 
     li {
         position: relative;
-        line-height: 1.8;
+        line-height: 42px;
         white-space: nowrap;
         cursor: pointer;
         overflow: hidden;
         display: block;
-        padding: 5px 9px 5px 36px;
+        padding: 0 var(--horizontal-spacing-2-5) 0 36px; /* --nyt */
         font-size: 16px;
 
         &[data-icon="new"]:has(svg) {
@@ -572,7 +563,7 @@ progress {
                 &::after {
                     content: "✔";
                     color: var(--sb-yellow); /* --nyt */
-                    top: 3px;
+                    top: 0;
                     left: 10px;
                     font-size: 20px;
                 }
@@ -581,7 +572,7 @@ progress {
 
         &[data-target="darkMode"],
         &[data-icon="sba"] {
-            border-top: 1px solid var(--sba-border-color);
+            border-top: 1px solid var(--stroke-tertiary); /* --nyt */
         }
 
         /* tip jar: a real link, but it looks and behaves like the other entries */
@@ -600,7 +591,7 @@ progress {
             height: 20px;
             position: absolute;
             left: 7px;
-            top: 10px;
+            top: 11px; /* (42 - 20) / 2 */
             /* parts of the icons without their own colour, see icons.svg */
             fill: var(--sba-text-color);
         }
@@ -762,26 +753,7 @@ progress {
     color: var(--sba-text-color);
 }
 
-:is(.pz-dropdown, .pz-mobile-dropdown) {
-    :is(button[class*="pz-dropdown__"], a[class*="pz-dropdown__"]) {
-        background-color: var(--sba-body-bg-color) !important;
-
-        &:hover {
-            background: var(--sba-menu-hover-color);
-        }
-    }
-}
-
-[data-sba-theme="dark"] {
-    #portal-game-toolbar,
-    #js-mobile-toolbar,
-    .pz-toolbar-right {
-        i {
-            filter: invert(1);
-            background-color: transparent;
-        }
-    }
-
+body[data-mode="dark"].display-settings-enabled {
     .conversion-banner__icon {
         filter: invert(1);
     }
@@ -792,7 +764,7 @@ progress {
     }
 }
 
-[data-sba-theme] {
+body[data-mode] {
     .sb-modal-wordlist-items {
         li {
             .check {
@@ -927,7 +899,7 @@ progress {
     }
 }
 
-[data-sba-theme] {
+body[data-mode] {
     :is(.sb-wordlist-items-pag, .sb-modal-wordlist-items) {
         & > li {
             position: relative;

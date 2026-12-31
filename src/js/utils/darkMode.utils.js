@@ -7,6 +7,7 @@
 
 import settings from "../modules/settings.js";
 import { isEmptyObject } from "./utils.js";
+import nyt from "../nyt/nyt.js";
 
 export const utils = (self) => ({
 
@@ -21,7 +22,7 @@ export const utils = (self) => ({
 
     /**
      * Return the hsl values if valid, otherwise the stored ones or the defaults
-     * @see src/css/inc/colors.css [data-sba-theme] --sba-dhue, --sba-dsat and --sba-dlig
+     * @see src/css/inc/colors.css body[data-mode] --sba-dhue, --sba-dsat and --sba-dlig
      * @param {Object} hsl
      * @returns {Object} {hue: number, sat: number, lig: number}
      */
@@ -69,6 +70,13 @@ export const utils = (self) => ({
     ensureValidColorScheme(requestedScheme = null) {
         // copy, so that neither the argument nor the stored settings are changed
         const scheme = { ...(requestedScheme || settings.get(`options.${self.key}`) || {}) };
+        if (!requestedScheme) {
+            // the choice stored by the page wins over the one SBA kept before 6.2.0
+            const storedMode = nyt.getStoredDisplayMode();
+            if (self.isValidMode(storedMode)) {
+                scheme.mode = storedMode;
+            }
+        }
         scheme.mode = self.ensureValidMode(scheme.mode);
         scheme.hsl = self.ensureValidHsl(scheme.hsl);
         return scheme;
@@ -82,29 +90,6 @@ export const utils = (self) => ({
      */
     isValidColorScheme(scheme = null) {
         return !!scheme && !isEmptyObject(scheme) && self.isValidHsl(scheme.hsl) && self.isValidMode(scheme.mode);
-    },
-
-    /**
-     * "Dark Mode" in self context means a mode implemented by parties other than the Spelling Bee Assistant.
-     * @returns {boolean} - True if the dark mode is enabled, false otherwise.
-     */
-    usesNonSbaDarkMode() {
-        const rgb = getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-
-        if (!rgb || (rgb.length === 4 && parseInt(rgb[3]) === 0)) {
-            return false; // fallback: assume light mode
-        }
-        const [r, g, b] = rgb.map(Number);
-
-        const toLinear = (v) => {
-            v /= 255;
-            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-        };
-
-        const [R, G, B] = [r, g, b].map(toLinear);
-        const luminance = 0.2126 * R + 0.7152 * G + 0.0722 * B;
-
-        return luminance < 0.5;
     },
 
     /**

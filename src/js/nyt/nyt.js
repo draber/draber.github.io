@@ -413,6 +413,42 @@ const selfCheck = () => {
     };
 };
 
+/**
+ * Key under which the page stores an explicit light/dark choice. Without it, the page follows the system.
+ * @type {String}
+ */
+const displayModeKey = "nyt-spelling-bee-display-mode";
+
+/**
+ * The page's own dark mode: \`body[data-mode]\` switches, \`.display-settings-enabled\` unlocks it.
+ * SBA unlocks it, sets the mode and stores an explicit choice where the page itself looks for it.
+ * @param {String} mode 'light' | 'dark'
+ * @param {Boolean} [store=true] Store as an explicit choice
+ */
+const setDisplayMode = (mode, store = true) => {
+    document.body.classList.add(classNames.displaySettings);
+    document.body.dataset.mode = mode;
+    if (store) {
+        try {
+            localStorage.setItem(displayModeKey, mode);
+        } catch (e) {
+            // storage unavailable, the mode still applies to this page
+        }
+    }
+};
+
+/**
+ * The explicit light/dark choice stored by the page, if any
+ * @returns {String|null}
+ */
+const getStoredDisplayMode = () => {
+    try {
+        return localStorage.getItem(displayModeKey);
+    } catch (e) {
+        return null;
+    }
+};
+
 export default {
     selectors,
     getGameWrapper,
@@ -437,5 +473,7 @@ export default {
     getHiveCells,
     getHiveActionButton,
     getHiveInput,
+    setDisplayMode,
+    getStoredDisplayMode,
     selfCheck,
 };

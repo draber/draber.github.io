@@ -446,6 +446,17 @@ describe("app", () => {
             app.toggle();
             expect(document.body.dataset.sbaActive).toBe("true");
         });
+
+        it("switches the page's own dark mode and stores the choice", () => {
+            const before = document.body.dataset.mode;
+            const after = before === "dark" ? "light" : "dark";
+            plugin("darkMode").toggleColorScheme();
+            expect(document.body.classList.contains("display-settings-enabled")).toBe(true);
+            expect(document.body.dataset.mode).toBe(after);
+            expect(localStorage.getItem("nyt-spelling-bee-display-mode")).toBe(after);
+            plugin("darkMode").toggleColorScheme();
+            expect(document.body.dataset.mode).toBe(before);
+        });
     });
 
     describe("restart", () => {

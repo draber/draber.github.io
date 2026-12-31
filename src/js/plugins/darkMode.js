@@ -9,6 +9,7 @@ import settings from "../modules/settings.js";
 import Plugin from "../modules/plugin.js";
 import PopupBuilder from "../widgets/popupBuilder.js";
 import { prefix } from "../utils/string.js";
+import nyt from "../nyt/nyt.js";
 import { utils } from "../utils/darkMode.utils.js";
 import { ui } from "../utils/darkMode.ui.js";
 
@@ -35,21 +36,25 @@ class DarkMode extends Plugin {
     }
 
     /**
-     * Apply a color scheme and store it
+     * Apply a color scheme and store it.
+     * Light and dark are switched by the page itself, SBA adds its colors on top.
      * @param {Object} scheme {{ mode: 'light' | 'dark', hsl: { hue: number, sat: number, lig: number }}}
+     * @param {Boolean} [storeMode=true] Store the mode as an explicit choice; without one the system decides
      * @returns {DarkMode}
      */
-    applyColorScheme(scheme) {
+    applyColorScheme(scheme, storeMode = true) {
         // scheme has mode but no valid hsl
         scheme = this.ensureValidColorScheme(scheme);
 
-        document.body.dataset[prefix("theme")] = scheme.mode;
+        nyt.setDisplayMode(scheme.mode, storeMode);
         document.body.style.setProperty("--sba-dhue", scheme.hsl.hue);
         document.body.style.setProperty("--sba-dsat", scheme.hsl.sat + "%");
         document.body.style.setProperty("--sba-dlig", scheme.hsl.lig + "%");
         // don't override other keys such as shortcuts
         settings.set(`options.${this.key}.hsl`, scheme.hsl);
-        settings.set(`options.${this.key}.mode`, scheme.mode);
+        if (storeMode) {
+            settings.set(`options.${this.key}.mode`, scheme.mode);
+        }
         return this;
     }
 
@@ -72,14 +77,11 @@ class DarkMode extends Plugin {
 
         Object.assign(this, utils(this), ui(this));
 
-        let found3rdPartyDm = false;
-
-        if (this.usesNonSbaDarkMode()) {
-            this.applyColorScheme({ mode: "dark" });
-            found3rdPartyDm = true;
-        } else {
-            this.applyColorScheme(settings.get(`options.${this.key}`));
-        }
+        // an explicit choice, the page's or one made in SBA before 6.2.0, is kept (and handed to the page);
+        // without one the system decides and nothing is stored
+        const hasChoice =
+            this.isValidMode(nyt.getStoredDisplayMode()) || this.isValidMode(settings.get(`options.${this.key}.mode`));
+        this.applyColorScheme(null, hasChoice);
 
         this.menu = {
             action: "popup",
@@ -100,31 +102,16 @@ class DarkMode extends Plugin {
 
         this.popup = new PopupBuilder(this.app, this.key);
 
-        if (!found3rdPartyDm) {
-            this.popup
-                .setContent("title", this.title)
-                .setContent("subtitle", this.description)
-                .setContent(
-                    "body",
-                    fn.div({
-                        classNames: [prefix("color-selector", "d")],
-                        content: [this.getSwatches(), this.getHive()],
-                    })
-                );
-        } else {
-            this.popup.setContent("title", "Dark Mode disabled").setContent(
-                "subtitle",
-                fn.toNode([
-                    fn.p({
-                        content: `Spelling Bee Assistant’s dark mode has been turned off because another dark theme (likely from the NYT) was detected.`,
-                    }),
-                    fn.p({
-                        content: `If you prefer SBA’s dark mode, consider disabling the other one.`,
-                    }),
-                ])
+        this.popup
+            .setContent("title", this.title)
+            .setContent("subtitle", this.description)
+            .setContent(
+                "body",
+                fn.div({
+                    classNames: [prefix("color-selector", "d")],
+                    content: [this.getSwatches(), this.getHive()],
+                })
             );
-        }
-
     }
 }
 
